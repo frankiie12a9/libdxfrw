@@ -167,8 +167,10 @@ TEST_F(CDXFParserTest, ExtractArcEntities) {
             EXPECT_TRUE(DoubleEquals(arc->center.x, 10.0));
             EXPECT_TRUE(DoubleEquals(arc->center.y, 10.0));
             EXPECT_TRUE(DoubleEquals(arc->radius, 15.0));
+            // Note: Angles are stored in radians by libdxfrw
+            // 0 degrees = 0.0 radians, 90 degrees = π/2 ≈ 1.5708 radians
             EXPECT_TRUE(DoubleEquals(arc->start_ang, 0.0));
-            EXPECT_TRUE(DoubleEquals(arc->end_ang, 90.0));
+            EXPECT_TRUE(DoubleEquals(arc->end_ang, M_PI / 2.0, 0.01));
             EXPECT_EQ(arc->color, 3);
         }
     }
