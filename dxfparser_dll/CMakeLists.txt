@@ -17,6 +17,7 @@ set(LIBDXFRW_SOURCES
     ../src/intern/dwgutil.cpp
     ../src/intern/dwgbuffer.cpp
     ../src/intern/rscodec.cpp
+    ../src/intern/drw_dbg.cpp
 )
 
 # DLL wrapper sources
@@ -64,4 +65,13 @@ if(MSVC)
     target_compile_options(dxfparser PRIVATE /W4)
 else()
     target_compile_options(dxfparser PRIVATE -Wall -Wextra)
+endif()
+
+# Enable testing
+enable_testing()
+
+# Add test suite if BUILD_TESTS is enabled
+option(BUILD_TESTS "Build test suite" ON)
+if(BUILD_TESTS)
+    add_subdirectory(tests)
 endif()
